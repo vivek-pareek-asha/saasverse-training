@@ -1,0 +1,49 @@
+<template>
+
+    <lightning-card title="Customer Verification">
+
+        <div class="slds-p-around_medium">
+
+            <lightning-button
+                label="Verify Customer"
+                variant="brand"
+                onclick={verifyCustomer}>
+            </lightning-button>
+
+            <template if:true={isLoading}>
+                <div class="slds-m-top_medium">
+                    <lightning-spinner
+                        alternative-text="Verifying customer"
+                        size="medium">
+                    </lightning-spinner>
+                </div>
+            </template>
+
+            <template if:true={result}>
+
+                <div class="slds-box slds-theme_default slds-m-top_medium">
+
+                    <p>
+                        <strong>Status: </strong>
+                        {result.verificationStatus}
+                    </p>
+
+                    <p>
+                        <strong>Customer Score: </strong>
+                        {result.customerScore}
+                    </p>
+
+                    <p>
+                        <strong>Risk Level: </strong>
+                        {result.riskLevel}
+                    </p>
+
+                </div>
+
+            </template>
+
+        </div>
+
+    </lightning-card>
+
+</template>
