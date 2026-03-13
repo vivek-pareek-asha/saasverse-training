@@ -8,4 +8,4 @@ global with sharing class AccInbound {
         Account result = [SELECT Id, Name, Phone, Website FROM Account WHERE Id = :accountId];
         return result;
     }
-}
+} 
